@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="studentForm">
+
+        <input type="text" id="name"
+               placeholder="Enter Name">
+        <br>
+
+        <input type="text" id="email"
+               placeholder="Enter Email">
+        <br>
+
+        <input type="password" id="password"
+               placeholder="Enter Password">
+        <br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#studentForm").submit(function(e) {
+
+                e.preventDefault();
+
+                let name = $("#name").val().trim();
+
+                let email = $("#email").val().trim();
+
+                let password = $("#password").val();
+
+                let pattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                // Check empty fields
+                if (name === "" ||
+                    email === "" ||
+                    password === "") {
+
+                    $("#message")
+                        .css("color", "red")
+                        .text("All fields are required");
+
+                }
+
+                // Check email
+                else if (!pattern.test(email)) {
+
+                    $("#message")
+                        .css("color", "red")
+                        .text("Enter a valid email");
+
+                }
+
+                // Check password
+                else if (password.length < 6) {
+
+                    $("#message")
+                        .css("color", "red")
+                        .text("Password must contain 6 characters");
+
+                }
+
+                else {
+
+                    $("#message")
+                        .css("color", "green")
+                        .text("Registration Successful!");
+
+                    $("#studentForm")[0].reset();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

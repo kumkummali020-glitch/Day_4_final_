@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details AJAX</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        button {
+            padding: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eeeeee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Employee Details</h2>
+
+    <button id="load">Load Employee</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#load").click(function() {
+
+                $("#result").text("Loading...");
+
+                // AJAX request
+                $.ajax({
+
+                    url: "https://dummyjson.com/users/1",
+
+                    method: "GET",
+
+                    dataType: "json",
+
+                    success: function(data) {
+
+                        $("#result").html(
+                            "<h3>Employee Information</h3>" +
+                            "<p><b>Name:</b> " +
+                            data.firstName + " " +
+                            data.lastName + "</p>" +
+
+                            "<p><b>Email:</b> " +
+                            data.email + "</p>" +
+
+                            "<p><b>Age:</b> " +
+                            data.age + "</p>" +
+
+                            "<p><b>Phone:</b> " +
+                            data.phone + "</p>"
+                        );
+
+                    },
+
+                    error: function() {
+
+                        $("#result").text(
+                            "Error loading employee details"
+                        );
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        li {
+            padding: 12px;
+            margin: 8px;
+            background: #eeeeee;
+            cursor: pointer;
+        }
+
+        .parent-highlight {
+            background: lightblue;
+        }
+
+        .sibling-highlight {
+            background: lightgreen;
+        }
+
+        button {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student List</h2>
+
+    <p>Click any student name.</p>
+
+    <ul id="studentList">
+
+        <li class="student">Rahul</li>
+
+        <li class="student">Amit</li>
+
+        <li class="student">Priya</li>
+
+        <li class="student">Sneha</li>
+
+    </ul>
+
+    <button id="reset">Reset Highlight</button>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $(".student").click(function() {
+
+                // Highlight parent element
+                $(this).parent().addClass("parent-highlight");
+
+                // Highlight sibling elements
+                $(this).siblings().addClass("sibling-highlight");
+
+            });
+
+            // Reset colors
+            $("#reset").click(function() {
+
+                $("#studentList")
+                    .removeClass("parent-highlight");
+
+                $(".student")
+                    .removeClass("sibling-highlight");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

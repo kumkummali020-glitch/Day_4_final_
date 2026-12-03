@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        li {
+            padding: 10px;
+            background: #eeeeee;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="task"
+           placeholder="Enter Task">
+
+    <button id="add">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Add task
+            $("#add").click(function() {
+
+                let task = $("#task").val().trim();
+
+                if (task === "") {
+                    alert("Please enter a task");
+                    return;
+                }
+
+                let item = $("<li>");
+
+                $("<span>")
+                    .text(task)
+                    .appendTo(item);
+
+                $("<button>")
+                    .text("Delete")
+                    .addClass("delete")
+                    .appendTo(item);
+
+                $("#taskList").append(item);
+
+                $("#task").val("");
+
+            });
+
+            // Delete task
+            $("#taskList").on("click", ".delete", function() {
+
+                $(this).closest("li").remove();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

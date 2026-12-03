@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Product List</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        button {
+            padding: 10px;
+        }
+
+        .product {
+            background: #eeeeee;
+            padding: 15px;
+            margin: 10px;
+            width: 300px;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Online Product Store</h2>
+
+    <button id="load">Load Products</button>
+
+    <p id="message"></p>
+
+    <div id="productList"></div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#load").click(function() {
+
+                $("#message").text("Loading Products...");
+
+                $("#productList").empty();
+
+                // AJAX request
+                $.ajax({
+
+                    url: "https://dummyjson.com/products?limit=10",
+
+                    method: "GET",
+
+                    dataType: "json",
+
+                    success: function(data) {
+
+                        $("#message").text("Products Loaded Successfully!");
+
+                        // Display products
+                        $.each(data.products, function(index, product) {
+
+                            let item = $("<div>")
+                                .addClass("product");
+
+                            $("<img>")
+                                .attr("src", product.thumbnail)
+                                .attr("alt", product.title)
+                                .appendTo(item);
+
+                            $("<h3>")
+                                .text(product.title)
+                                .appendTo(item);
+
+                            $("<p>")
+                                .text("Price: $" + product.price)
+                                .appendTo(item);
+
+                            $("<p>")
+                                .text("Rating: " + product.rating)
+                                .appendTo(item);
+
+                            $("#productList").append(item);
+
+                        });
+
+                    },
+
+                    error: function() {
+
+                        $("#message").text(
+                            "Unable to load products"
+                        );
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

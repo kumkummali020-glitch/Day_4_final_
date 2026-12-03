@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First jQuery Program</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h1>I AM A CLICK BUTTON</h1>
+
+    <button id="btn">DON'T CLICK ME</button>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#btn").click(function() {
+
+                $("h1").hide();
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
